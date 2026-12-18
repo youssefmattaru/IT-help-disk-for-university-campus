@@ -1,0 +1,64 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+    container_name: servicehub-frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [servicehub]
+
+  backend:
+    build:
+      context: ./backend
+    container_name: servicehub-backend
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-servicehub}:${POSTGRES_PASSWORD:-change_this_password}@database:5432/${POSTGRES_DB:-servicehub}
+      JWT_SECRET: ${JWT_SECRET:-replace_this_with_a_long_random_secret}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080}
+      ADMIN_NAME: ${ADMIN_NAME:-ServiceHub Administrator}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@campus.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-ChangeMe123!}
+    depends_on:
+      database:
+        condition: service_healthy
+    expose: ["3000"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 4s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+    networks: [servicehub]
+
+  database:
+    image: postgres:16-alpine
+    container_name: servicehub-database
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-servicehub}
+      POSTGRES_USER: ${POSTGRES_USER:-servicehub}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_this_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-servicehub} -d ${POSTGRES_DB:-servicehub}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks: [servicehub]
+
+volumes:
+  postgres_data:
+
+networks:
+  servicehub:
+    driver: bridge

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus IT ServiceHub</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>Campus <b>ServiceHub</b><small>IT Helpdesk Portal</small></span></a>
+    <div class="top-actions"><span id="user-label" class="muted"></span><button id="logout-btn" class="btn btn-ghost hidden">Sign out</button></div>
+  </header>
+
+  <main class="shell">
+    <section id="auth-view" class="auth-layout">
+      <div class="hero">
+        <div class="eyebrow">CAMPUS TECHNOLOGY SUPPORT</div>
+        <h1>Technology issues,<br><em>solved together.</em></h1>
+        <p>One place to request help, track progress, and stay connected with your campus IT team.</p>
+        <div class="hero-points"><span>✓ Track every request</span><span>✓ Talk to IT support</span><span>✓ Get back to learning</span></div>
+      </div>
+      <div class="auth-card">
+        <div class="tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div>
+        <div id="auth-message" class="message hidden"></div>
+        <form id="login-form" class="auth-form">
+          <h2>Welcome back</h2><p class="muted">Sign in to your campus support account.</p>
+          <label>University email<input type="email" name="email" placeholder="you@university.edu" required></label>
+          <label>Password<input type="password" name="password" placeholder="Your password" required></label>
+          <button class="btn btn-primary full">Sign in to ServiceHub</button>
+        </form>
+        <form id="register-form" class="auth-form hidden">
+          <h2>Create your account</h2><p class="muted">Register as a student to submit support tickets.</p>
+          <label>Full name<input name="fullName" placeholder="Your full name" required></label>
+          <label>University email<input type="email" name="email" placeholder="you@university.edu" required></label>
+          <label>Password<input type="password" name="password" minlength="10" placeholder="At least 10 characters" required></label>
+          <button class="btn btn-primary full">Create account</button>
+        </form>
+        <p class="auth-foot">Need staff access? Ask your ServiceHub administrator to provision an agent account.</p>
+      </div>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="welcome-row"><div><div class="eyebrow">SUPPORT OVERVIEW</div><h1 id="welcome-title">Your support workspace</h1><p class="muted">Submit an issue and follow it from open to resolved.</p></div><button id="new-ticket-btn" class="btn btn-primary">＋ New ticket</button></div>
+      <div id="metrics" class="metrics hidden"></div>
+      <div class="content-grid">
+        <section class="panel tickets-panel">
+          <div class="panel-heading"><div><h2>Support requests</h2><p class="muted">Your recent tickets and their current status.</p></div><select id="status-filter"><option value="">All statuses</option><option value="open">Open</option><option value="in_progress">In progress</option><option value="waiting">Waiting</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></div>
+          <div id="ticket-list" class="ticket-list"><div class="empty">Loading requests…</div></div>
+        </section>
+        <aside class="side-column">
+          <section class="panel help-panel"><div class="icon-box">✦</div><h3>How can we help?</h3><p class="muted">Choose the closest category and describe what happened. Include the room or building when relevant.</p><button id="side-new-ticket" class="btn btn-outline full">Create a request</button></section>
+          <section class="panel"><h3>Ticket status guide</h3><div class="guide"><span class="dot open"></span><div><b>Open</b><small>Received by IT support</small></div></div><div class="guide"><span class="dot progress"></span><div><b>In progress</b><small>An agent is working on it</small></div></div><div class="guide"><span class="dot waiting"></span><div><b>Waiting</b><small>More information or action needed</small></div></div><div class="guide"><span class="dot resolved"></span><div><b>Resolved</b><small>Issue has been addressed</small></div></div></section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="ticket-modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><div><div class="eyebrow">NEW SUPPORT REQUEST</div><h2>Tell us what’s happening</h2></div><button class="close-modal" aria-label="Close">×</button></div>
+    <form id="ticket-form"><label>Subject<input name="subject" maxlength="180" placeholder="e.g. Unable to connect to campus Wi-Fi" required></label><div class="two-col"><label>Category<select name="categoryId" id="category-select"><option value="">Select a category</option></select></label><label>Priority<select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="urgent">Urgent</option></select></label></div><label>Location <span class="optional">(optional)</span><input name="location" placeholder="e.g. Building B, Room 204"></label><label>Description<textarea name="description" rows="5" maxlength="10000" placeholder="Describe the issue, what you expected, and what happened instead…" required></textarea></label><div id="ticket-message" class="message hidden"></div><button class="btn btn-primary full">Submit support request</button></form>
+  </div></div>
+
+  <div id="detail-modal" class="modal hidden"><div class="modal-card detail-card"><div class="modal-head"><div><div class="eyebrow">REQUEST DETAILS</div><h2 id="detail-title">Ticket</h2></div><button class="close-modal" aria-label="Close">×</button></div><div id="detail-content"></div></div></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
