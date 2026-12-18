@@ -1,3 +1,4 @@
+
 # Campus IT Helpdesk ServiceHub
 
 A three-container helpdesk application: static HTML/CSS/JavaScript frontend, Node.js/Express REST API, and PostgreSQL database. Docker Compose builds and runs the stack.
@@ -114,6 +115,12 @@ rules and error behavior. The API base URL from the browser is `/api`.
 
 ## Architecture report
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the accompanying PDF report.
+
+<img width="1359" height="617" alt="WhatsApp Image 2026-12-18 at 21 18 58" src="https://github.com/user-attachments/assets/b6d5ae07-4d68-468b-91a0-d6a78e5b707d" />
+<img width="1359" height="622" alt="Screenshot 2026-12-18 202600" src="https://github.com/user-attachments/assets/5135e16a-3e11-469c-8c7e-0b02bed41526" />
+<img width="1364" height="634" alt="Screenshot 2026-12-18 202400" src="https://github.com/user-attachments/assets/47348d56-1b41-4558-b7d1-afe0264b5b97" />
+<img width="1359" height="622" alt="WhatsApp Image 2026-12-18 at 21 15 03" src="https://github.com/user-attachments/assets/ca8a8fc3-9e90-427e-acaf-fd9e42cba5c9" />
+<img width="1335" height="618" alt="Screenshot 2026-12-18 202036" src="https://github.com/user-attachments/assets/43a71906-89ad-423c-9392-10a6fb54490f" />
 
 ## Important production hardening
 This is a functional academic/demo foundation, not a fully audited production service.
